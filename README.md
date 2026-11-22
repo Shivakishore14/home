@@ -144,6 +144,7 @@ The [Makefile](file:///Users/server/github/home/Makefile) acts as the unified CL
 | `make up` | Automatically runs `init` (if needed) and brings up the Docker services. |
 | `make down` | Stops the containers and removes temporary resources. |
 | `make restart` | Restarts the running services. |
+| `make docker-autostart` | macOS: installs a LaunchAgent that waits for the external drive, then starts Docker Desktop at login so the stack survives reboots. |
 | `make logs` | Tails console logs for all containers (`Ctrl+C` to quit). |
 | `make status` | Displays detailed status, health check states, and port mapping info. |
 | `make update` | Pulls the latest image versions and runs containers seamlessly. |

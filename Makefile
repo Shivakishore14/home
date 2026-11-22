@@ -107,6 +107,7 @@ help:
 	@echo "   make taskengine-test    - Run all TaskEngine unit & integration tests"
 	@echo "   make taskengine-server  - Run TaskEngine in server mode (PORT=8080)"
 	@echo "   make taskengine-worker  - Run TaskEngine in worker mode (SERVER_URL=... WORKER_ID=...)"
+	@echo "   make docker-autostart              - Start Docker Desktop (and the compose stack) at login (macOS)"
 	@echo "   make worker-install WORKER_ID=<id> - Install this machine's worker as a boot service (launchd/systemd)"
 	@echo "   make worker-uninstall   - Remove the worker boot service"
 	@echo "   make producer-install   - Install the task producer (scans media, submits transcode tasks)"
@@ -200,6 +201,14 @@ taskengine-worker: taskengine-build
 	if [ "$(CONCURRENCY)" -gt 0 ]; then ARGS="$$ARGS --concurrency $(CONCURRENCY)"; fi; \
 	if [ -n "$(PLUGINS)" ]; then ARGS="$$ARGS --plugins $(PLUGINS)"; fi; \
 	./src/taskengine/bin/taskengine worker $$ARGS
+
+.PHONY: docker-autostart
+docker-autostart:
+	@bash scripts/install-docker-autostart.sh install
+
+.PHONY: docker-autostart-uninstall
+docker-autostart-uninstall:
+	@bash scripts/install-docker-autostart.sh uninstall
 
 .PHONY: worker-install
 worker-install:
