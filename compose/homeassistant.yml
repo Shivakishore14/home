@@ -12,8 +12,9 @@ services:
     volumes:
       # Persistent configuration directory (on external drive)
       - "${DOCKER_DIR}/homeassistant:/config"
-      # Sync local time from host
-      - "/etc/localtime:/etc/localtime:ro"
+      # No /etc/localtime mount: on macOS it is a symlink into a versioned
+      # /var/db/timezone path that changes with OS tz updates and breaks the
+      # bind mount. Timezone comes from TZ instead.
     networks:
       - home-network
     environment:
