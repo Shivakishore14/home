@@ -31,6 +31,10 @@ src/taskengine/bin/
 *.db-shm
 data/
 
+# Python bytecode
+__pycache__/
+*.py[cod]
+
 # Local secrets (R2 credentials, tokens)
 .env.local
 .env.*.local

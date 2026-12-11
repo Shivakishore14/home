@@ -57,7 +57,8 @@ home/
 │   └── assets/              # Task scripts synced dynamically to workers
 │
 ├── src/
-│   └── taskengine/          # TaskEngine distributed Go orchestrator
+│   ├── taskengine/          # TaskEngine distributed Go orchestrator
+│   └── printer-monitor/     # 3D printer monitor (Moonraker + local Ollama VLM + ntfy)
 │
 ├── configs/                 # Config template/schema tracking
 │   └── README.md
@@ -72,6 +73,7 @@ home/
 ├── docs/                    # Deep-dive documentation
 │   ├── architecture.md      # Scaling and design docs
 │   ├── taskengine.md        # TaskEngine operator and developer manual
+│   ├── printer-monitor.md   # 3D Printer Monitor (Moonraker + Ollama + ntfy)
 │   ├── macos.md             # macOS/Apple Silicon specific settings
 │   └── restore.md           # Backup & Recovery documentation
 │
@@ -164,6 +166,15 @@ The [Makefile](file:///Users/server/github/home/Makefile) acts as the unified CL
 | `make taskengine-test` | Runs the full Go unit and integration test suite. |
 | `make taskengine-e2e` | Executes end-to-end integration test with real task execution. |
 | `make taskengine-release` | Cross-compiles binaries for macOS & Linux (ARM64/AMD64). |
+
+### 3D Printer Monitor Commands
+| Command | Action |
+|:---|:---|
+| `make printer-monitor-install` | Installs the native 3D printer monitor service (macOS LaunchAgent / Linux systemd) + Ollama vision model. |
+| `make printer-monitor-uninstall` | Removes the 3D printer monitor service. |
+| `make printer-monitor-check` | Runs a one-shot live check of Moonraker, camera snapshot, and Ollama vision analysis. |
+| `make printer-monitor-notify-test` | Sends a test ntfy push notification with a live camera snapshot. |
+| `make printer-monitor-test` | Runs the printer-monitor unit test suite. |
 
 
 ---

@@ -112,6 +112,11 @@ help:
 	@echo "   make worker-uninstall   - Remove the worker boot service"
 	@echo "   make producer-install   - Install the task producer (scans media, submits transcode tasks)"
 	@echo "   make comfyui-install COMFYUI_DIR=<dir> - Run ComfyUI as a systemd user service (Linux)"
+	@echo "   make printer-monitor-install     - Install 3D printer monitor as a native boot service (macOS/Linux)"
+	@echo "   make printer-monitor-uninstall   - Remove the 3D printer monitor boot service"
+	@echo "   make printer-monitor-check       - Run a one-shot live printer + Ollama vision check"
+	@echo "   make printer-monitor-notify-test - Send a test ntfy alert with a live printer snapshot"
+	@echo "   make printer-monitor-test        - Run printer-monitor unit tests"
 	@echo "   make taskengine-reload  - Trigger hot configuration reload from tasks/"
 	@echo "   make taskengine-status  - View TaskEngine stats and active workers"
 	@echo "   make taskengine-e2e     - Run automated end-to-end integration test"
@@ -235,6 +240,31 @@ comfyui-install:
 .PHONY: comfyui-uninstall
 comfyui-uninstall:
 	@bash scripts/install-worker.sh uninstall comfyui
+
+# ==============================================================================
+# 3D Printer Monitor Targets (Moonraker + Local Ollama VLM + ntfy)
+# ==============================================================================
+
+.PHONY: printer-monitor-install
+printer-monitor-install:
+	@bash scripts/install-printer-monitor.sh install
+
+.PHONY: printer-monitor-uninstall
+printer-monitor-uninstall:
+	@bash scripts/install-printer-monitor.sh uninstall
+
+.PHONY: printer-monitor-test
+printer-monitor-test:
+	@echo "==> Running printer-monitor unit tests..."
+	@python3 -m unittest discover -s src/printer-monitor/tests -v
+
+.PHONY: printer-monitor-check
+printer-monitor-check:
+	@PYTHONPATH=src/printer-monitor python3 -m printer_monitor --check-once
+
+.PHONY: printer-monitor-notify-test
+printer-monitor-notify-test:
+	@PYTHONPATH=src/printer-monitor python3 -m printer_monitor --test-notify
 
 .PHONY: taskengine-producer
 taskengine-producer: taskengine-build
